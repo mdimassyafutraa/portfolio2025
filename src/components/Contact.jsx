@@ -1,341 +1,134 @@
-
 import { useState } from 'react';
+import Icon from './Icon';
+import SectionHead from './SectionHead';
+import { useLang } from '../lib/i18n';
+import { copy } from '../data/copy';
+
+const EMAIL = 'mdimassyafutra10@gmail.com';
+const PHONE = '0813-7995-558';
+const WHATSAPP = 'https://wa.me/628137995558';
+
+const socials = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/m-dimas-syafutra', icon: '/img/icon/linkedin.svg' },
+  { label: 'GitHub', href: 'https://github.com/mdimassyafutraa?tab=repositories', icon: '/img/icon/github.svg' },
+  { label: 'Instagram', href: 'https://www.instagram.com/_mdimas.s/', icon: '/img/icon/instagram.svg' },
+];
+
+const field =
+  'mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-ink placeholder:text-muted/70 transition focus:border-ink focus:outline-none';
 
 const Contact = () => {
+  const { t } = useLang();
+  const c = copy.contact;
   const [copied, setCopied] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
 
-  const emailAddress = 'mdimassyafutra10@gmail.com';
-  const phoneNumber = '0813-7995-558';
-  const whatsappNumber = '628137995558';
-  const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-
-  const handleCopyEmail = async () => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(emailAddress);
+      await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
     }
   };
 
-  const handleSendWhatsApp = (e) => {
-    e.preventDefault();
+  const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-    const message = [
-      `Halo Dimas, saya ${formData.name.trim() || 'HRD/Klien'}.`,
-      `Email: ${formData.email.trim() || '-'}`,
-      `Pesan: ${formData.message.trim() || 'Saya tertarik untuk berdiskusi terkait peluang kerja atau kolaborasi.'}`,
+  const sendWhatsApp = () => {
+    const text = [
+      `${t(c.waIntro)} ${form.name.trim() || t(c.waDefaultName)}.`,
+      `Email: ${form.email.trim() || '-'}`,
+      `${t(c.waMessage)}: ${form.message.trim() || t(c.waDefault)}`,
     ].join('\n');
-
-    const url = `${whatsappUrl}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    window.open(`${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <section id="contact" className="section relative pb-16">
-      <div className="container">
-        <div
-          className="flex flex-col items-start mb-10"
-          data-aos="fade-up"
-        >
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-3">
-            Get in Touch
-          </span>
+    <section id="contact" className="section">
+      <div className="wrap">
+        <SectionHead index="05" eyebrow={t(c.eyebrow)} title={t(c.title)} lead={t(c.lead)} />
 
-          <h2 className="headline-2">Contact Me</h2>
-
-          <p className="text-zinc-400 mt-2 max-w-[65ch] text-sm sm:text-base leading-relaxed">
-            Open to career opportunities, professional collaborations, and meaningful projects.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <div
-            className="lg:col-span-5 space-y-4"
-            data-aos="fade-right"
-          >
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Hubungi melalui WhatsApp di ${phoneNumber}`}
-              className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900 transition-all duration-300 flex items-center justify-between group shadow-sm"
-            >
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center group-hover:scale-105 shrink-0 transition-all">
-                  <img
-                    src="/img/icon/whatsapp.svg"
-                    alt=""
-                    width={24}
-                    height={24}
-                    className="w-6 h-6 object-contain"
-                  />
-                </div>
-
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                    WhatsApp
-                  </p>
-
-                  <h4 className="text-base sm:text-lg font-bold text-white mt-0.5">
-                    {phoneNumber}
-                  </h4>
-
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Hubungi langsung melalui WhatsApp
-                  </p>
-                </div>
-              </div>
-
-              <span className="material-symbols-rounded text-xs">
-                open_in_new
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-4 lg:col-span-5" data-reveal="left">
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label={`${t(c.waLabel)} ${PHONE}`} className="card-link group flex items-center gap-4 p-5">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-soft">
+                <img src="/img/icon/whatsapp.svg" alt="" width={24} height={24} />
               </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold uppercase tracking-wider text-muted">WhatsApp</span>
+                <span className="block text-lg font-extrabold tracking-tight">{PHONE}</span>
+                <span className="block text-sm text-muted">{t(c.waNote)}</span>
+              </span>
+              <Icon name="arrowUpRight" className="h-5 w-5 text-muted transition group-hover:text-ink" />
             </a>
 
-
-            <div className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition-all duration-300">
-
-              <div className="flex items-center gap-4 mb-5">
-                <div className="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0">
-                  <img
-                    src="/img/icon/gmail.svg"
-                    alt=""
-                    width={24}
-                    height={24}
-                    className="w-6 h-6 object-contain"
-                  />
-                </div>
-
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                    Email
-                  </p>
-
-                  <h4 className="text-sm sm:text-base font-bold text-white truncate mt-0.5">
-                    {emailAddress}
-                  </h4>
-
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Pengiriman berkas dan komunikasi profesional
-                  </p>
-                </div>
+            <div className="card p-5">
+              <div className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-soft">
+                  <img src="/img/icon/gmail.svg" alt="" width={24} height={24} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-muted">Email</span>
+                  <span className="block break-all font-extrabold tracking-tight sm:text-lg">{EMAIL}</span>
+                  <span className="block text-sm text-muted">{t(c.emailNote)}</span>
+                </span>
               </div>
-
-
-              <div className="flex items-center gap-2 pt-4 border-t border-zinc-800">
-                <a
-                  href={`mailto:${emailAddress}`}
-                  className="btn btn-outline text-xs flex-1 justify-center py-2 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-200"
-                >
-                  <span className="material-symbols-rounded text-sm text-zinc-400">
-                    send
-                  </span>
-                  <span>Kirim Email</span>
+              <div className="mt-5 grid grid-cols-2 gap-2">
+                <a href={`mailto:${EMAIL}`} className="btn-solid min-h-[44px] px-3">
+                  <Icon name="send" /> {t(c.sendEmail)}
                 </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="btn text-xs flex-1 justify-center py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 active:scale-95 transition-all"
-                >
-                  <span className="material-symbols-rounded text-sm text-zinc-400">
-                    {copied ? 'check' : 'content_copy'}
-                  </span>
-
-                  <span aria-live="polite">
-                    {copied ? 'Tersalin!' : 'Salin Email'}
-                  </span>
+                <button type="button" onClick={copyEmail} className="btn-line min-h-[44px] px-3">
+                  <Icon name={copied ? 'check' : 'copy'} />
+                  <span aria-live="polite">{t(copied ? c.copied : c.copy)}</span>
                 </button>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
-              <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">
-                Find Me Online
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href="https://www.linkedin.com/in/m-dimas-syafutra"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-300 hover:text-white transition-all flex items-center gap-2"
-                >
-                  <img
-                    src="/img/icon/linkedin.svg"
-                    alt=""
-                    width={18}
-                    height={18}
-                    loading="lazy"
-                    className="w-[18px] h-[18px] object-contain opacity-70 group-hover:opacity-100 transition-opacity"
-                  />
-                  LinkedIn
-                  <span className="material-symbols-rounded text-xs">
-                    open_in_new
-                  </span>
-                </a>
-
-                <a
-                  href="https://github.com/mdimassyafutraa?tab=repositories"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-300 hover:text-white transition-all flex items-center gap-2"
-                >
-                  <img
-                    src="/img/icon/github.svg"
-                    alt=""
-                    width={18}
-                    height={18}
-                    loading="lazy"
-                    className="w-[18px] h-[18px] object-contain opacity-70 group-hover:opacity-100 transition-opacity"
-                  />
-                  GitHub
-                  <span className="material-symbols-rounded text-xs">
-                    open_in_new
-                  </span>
-                </a>
-
-                <a
-                  href="https://www.instagram.com/_mdimas.s/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-300 hover:text-white transition-all flex items-center gap-2"
-                >
-                  <img
-                    src="/img/icon/instagram.svg"
-                    alt=""
-                    width={18}
-                    height={18}
-                    loading="lazy"
-                    className="w-[18px] h-[18px] object-contain opacity-70 group-hover:opacity-100 transition-opacity"
-                  />
-                  Instagram
-                  <span className="material-symbols-rounded text-xs">
-                    open_in_new
-                  </span>
-                </a>
-              </div>
+            <div className="card p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted">{t(c.online)}</p>
+              <ul className="mt-3 divide-y divide-line">
+                {socials.map(({ label, href, icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="group flex min-h-[48px] items-center gap-3 font-bold">
+                      <img src={icon} alt="" width={18} height={18} loading="lazy" className="dark:invert-[.85]" />
+                      <span className="link-draw">{label}</span>
+                      <Icon name="arrowUpRight" className="ml-auto h-4 w-4 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div
-            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-zinc-900/60 border border-zinc-800"
-            data-aos="fade-left"
-          >
-            <div className="mb-6">
-              <h3 className="text-xl font-bold text-white mb-2">
-                Send Me a Message
-              </h3>
+          <form action="https://getform.io/f/alllpmpa" method="POST" className="card p-6 sm:p-8 lg:col-span-7" data-reveal="right">
+            <h3 className="text-2xl font-extrabold tracking-tight">{t(c.formTitle)}</h3>
+            <p className="mt-2 leading-relaxed text-muted">{t(c.formLead)}</p>
 
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Punya pertanyaan, peluang kerja, atau ingin berdiskusi?
-                Silakan kirim pesan melalui formulir berikut.
-              </p>
-            </div>
-
-            <form
-              action="https://getform.io/f/alllpmpa"
-              method="POST"
-              className="space-y-4"
-            >
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="name" className="label">
-                    Nama / Perusahaan
-                  </label>
-
-                  <input
-                    type="text"
-                    name="name"
-                    id="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    autoComplete="name"
-                    className="text-field"
-                    required
-                    placeholder="Nama Anda atau Perusahaan"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="label">
-                    Alamat Email
-                  </label>
-
-                  <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    autoComplete="email"
-                    className="text-field"
-                    required
-                    placeholder="email@perusahaan.com"
-                  />
-                </div>
-              </div>
-
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="message" className="label">
-                  Pesan / Keterangan
-                </label>
-
-                <textarea
-                  name="message"
-                  id="message"
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  className="text-field resize-none"
-                  required
-                  placeholder="Tuliskan pesan Anda..."
-                />
+                <label htmlFor="c-name" className="text-sm font-bold">{t(c.name)}</label>
+                <input id="c-name" name="name" required autoComplete="name" value={form.name} onChange={onChange} placeholder={t(c.namePh)} className={field} />
               </div>
-
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-                <button
-                  type="submit"
-                  className="btn btn-primary w-full sm:w-auto flex-1 justify-center"
-                >
-                  <span className="material-symbols-rounded text-base">
-                    send
-                  </span>
-
-                  <span>Kirim Pesan</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleSendWhatsApp}
-                  className="btn btn-outline w-full sm:w-auto flex-1 flex items-center justify-center gap-2 border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800 text-zinc-200"
-                >
-                  <span className="material-symbols-rounded text-base text-zinc-400">
-                    chat
-                  </span>
-
-                  <span>Kirim via WhatsApp</span>
-                </button>
+              <div>
+                <label htmlFor="c-email" className="text-sm font-bold">{t(c.email)}</label>
+                <input id="c-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} placeholder={t(c.emailPh)} className={field} />
               </div>
-            </form>
-          </div>
+            </div>
+            <div className="mt-5">
+              <label htmlFor="c-message" className="text-sm font-bold">{t(c.message)}</label>
+              <textarea id="c-message" name="message" required rows={6} value={form.message} onChange={onChange} placeholder={t(c.messagePh)} className={`${field} resize-none`} />
+            </div>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <button type="submit" className="btn-solid">
+                <Icon name="send" /> {t(c.send)}
+              </button>
+              <button type="button" onClick={sendWhatsApp} className="btn-line">
+                <img src="/img/icon/whatsapp.svg" alt="" width={18} height={18} /> {t(c.sendWa)}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>

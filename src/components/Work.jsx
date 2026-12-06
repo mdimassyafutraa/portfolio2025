@@ -1,87 +1,63 @@
-
 import PropTypes from 'prop-types';
-import { workExperiences } from '../data/workData';
+import Icon from './Icon';
+import SectionHead from './SectionHead';
+import { useLang } from '../lib/i18n';
+import { getWorks } from '../data/localize';
+import { copy } from '../data/copy';
 
 const Work = ({ onSelectWork }) => {
+  const { t, lang } = useLang();
+  const c = copy.work;
+
   return (
-    <section id="work" className="section relative">
-      <div className="container">
-        <div className="flex flex-col mb-10" data-aos="fade-up">
-          <h2 className="headline-2">Experience</h2>
-          <p className="text-sm sm:text-base text-zinc-400 mt-3 max-w-xl">
-            Pengalaman profesional dan pekerjaan yang pernah saya jalani
-            di bidang teknologi informasi, administrasi, dan perbankan.
-          </p>
-        </div>
+    <section id="work" className="section">
+      <div className="wrap">
+        <SectionHead index="02" eyebrow="Work" title={t(c.title)} lead={t(c.lead)} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-          {workExperiences.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectWork(item)}
-              data-aos={idx % 2 === 0 ? 'fade-right' : 'fade-left'}
-              className="group w-full text-left cursor-pointer rounded-3xl bg-zinc-900/60 border border-zinc-800 hover:bg-zinc-900/90 hover:border-zinc-700 transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ca499]"
-            >
-              <div>
-                {/* Cover */}
-                <div className="w-full aspect-[16/10] bg-zinc-950 relative overflow-hidden border-b border-zinc-800">
+        <ul className="grid gap-6 md:grid-cols-2">
+          {getWorks(lang).map((w, i) => (
+            <li key={w.id} data-reveal={i % 2 ? 'right' : 'left'}>
+              <a
+                href={`#/work/${w.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectWork(w);
+                }}
+                className="card-link group flex h-full flex-col overflow-hidden p-2"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-soft">
                   <img
-                    src={item.cover}
-                    alt={`${item.role} - ${item.company}`}
+                    src={w.cover}
+                    alt={w.company}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    data-parallax="0.08"
+                    className="h-full w-full scale-110 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.14]"
                   />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
-
-                  <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-[11px] font-medium text-zinc-200 bg-zinc-950/80 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-zinc-700/70">
-                    <span className="material-symbols-rounded text-xs">
-                      calendar_month
-                    </span>
-                    <span>{item.period}</span>
-                  </div>
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-bold text-ink backdrop-blur">
+                    <Icon name="calendar" className="h-3.5 w-3.5" />
+                    {w.period}
+                  </span>
                 </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <div className="flex items-center gap-2 mb-3 text-xs font-medium text-zinc-400">
-                    <span className="material-symbols-rounded text-sm text-[#5ca499]">
-                      {item.icon}
-                    </span>
-                    <span>{item.company}</span>
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-3 leading-snug group-hover:text-[#8bc5ba] transition-colors">
-                    {item.role}
-                  </h3>
-
-                  <p className="text-sm text-zinc-400 line-clamp-3 leading-relaxed">
-                    {item.summary}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
+                    <Icon name="building" className="h-3.5 w-3.5" />
+                    {w.company}
                   </p>
-                </div>
-              </div>
-
-              {/* Footer */}
-              <div className="px-6 pb-6 mt-auto">
-                <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">
-                  <span className="flex items-center gap-2">
-                    Lihat Pengalaman
-                    <span className="text-xs text-zinc-500 font-normal">
-                      ({item.gallery.length} foto)
+                  <h3 className="mt-3 text-2xl font-extrabold tracking-tight">{w.displayRole}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{w.summary}</p>
+                  <div className="mt-auto flex items-center justify-between border-t border-line pt-5 text-sm font-bold">
+                    <span className="link-draw">
+                      {t(c.more)} <span className="font-medium text-muted">({w.gallery.length} {t(c.photos)})</span>
                     </span>
-                  </span>
-
-                  <span className="w-8 h-8 rounded-lg flex items-center justify-center bg-zinc-800/70 group-hover:bg-[#1B4242] transition-colors">
-                    <span className="material-symbols-rounded text-base group-hover:translate-x-0.5 transition-transform">
-                      arrow_forward
+                    <span className="grid h-9 w-9 place-items-center rounded-full border border-line transition duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-bg">
+                      <Icon name="arrow" />
                     </span>
-                  </span>
+                  </div>
                 </div>
-              </div>
-            </button>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

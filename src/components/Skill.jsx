@@ -1,114 +1,74 @@
-
 import { useState } from 'react';
-import SkillCard from './SkillCard';
-import { skillsData, skillFilterTabs } from '../data/skillData';
+import Icon from './Icon';
+import SectionHead from './SectionHead';
+import { useLang } from '../lib/i18n';
+import { getSkills, getSkillTabs } from '../data/localize';
+import { copy } from '../data/copy';
 
-const INITIAL_LIMIT = 6;
+const LIMIT = 8;
 
 const Skill = () => {
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [isExpanded, setIsExpanded] = useState(false);
+  const { t, lang } = useLang();
+  const c = copy.skill;
+  const [tab, setTab] = useState('all');
+  const [expanded, setExpanded] = useState(false);
 
-  const filteredSkills =
-    activeFilter === 'all'
-      ? skillsData
-      : skillsData.filter((item) => item.category === activeFilter);
+  const skills = getSkills(lang);
+  const filtered = tab === 'all' ? skills : skills.filter((s) => s.category === tab);
+  const shown = expanded ? filtered : filtered.slice(0, LIMIT);
+  const remaining = Math.max(filtered.length - LIMIT, 0);
 
-  const displayedSkills = isExpanded
-    ? filteredSkills
-    : filteredSkills.slice(0, INITIAL_LIMIT);
-
-  const remainingCount = Math.max(filteredSkills.length - INITIAL_LIMIT, 0);
-
-  const handleFilterChange = (id) => {
-    setActiveFilter(id);
-    setIsExpanded(false);
+  const pick = (id) => {
+    setTab(id);
+    setExpanded(false);
   };
 
   return (
-    <section className="section relative" id="skill">
-      <div className="container">
-        <div
-          className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6"
-          data-aos="fade-up"
-        >
-          <div>
-            <h2 className="headline-2">Tools &amp; Skills</h2>
-          </div>
+    <section id="skill" className="section">
+      <div className="wrap">
+        <SectionHead index="04" eyebrow="Skills" title={t(c.title)} />
 
-          <div
-            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-zinc-900 border border-zinc-800 rounded-2xl self-start md:self-end"
-            role="group"
-            aria-label="Filter kategori keahlian"
-          >
-            {skillFilterTabs.map(({ id, label, icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => handleFilterChange(id)}
-                aria-pressed={activeFilter === id}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${activeFilter === id
-                  ? 'bg-zinc-800 text-white border border-zinc-700/80 shadow-sm'
-                  : 'text-zinc-400 border border-transparent hover:text-white hover:bg-zinc-800/50'
-                  }`}
-              >
-                <span className="material-symbols-rounded text-sm">
-                  {icon}
-                </span>
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
+        <div role="group" aria-label={t(c.filterLabel)} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" data-reveal="up">
+          {getSkillTabs(lang).map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => pick(id)}
+              aria-pressed={tab === id}
+              className={`min-h-[40px] shrink-0 rounded-full border px-4 text-sm font-bold transition duration-300 ${
+                tab === id ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-muted hover:border-ink hover:text-ink'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
-        {filteredSkills.length > 0 ? (
-          <div
-            id="skill-list"
-            className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-            data-aos="fade-up"
-          >
-            {displayedSkills.map((skill) => (
-              <SkillCard
-                key={`${skill.category}-${skill.label}`}
-                imgSrc={skill.imgSrc}
-                iconName={skill.iconName}
-                label={skill.label}
-                desc={skill.desc}
-                category={skill.categoryName}
-              />
+        {shown.length ? (
+          <ul id="skill-list" key={tab} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {shown.map((s, i) => (
+              <li key={s.label} data-reveal="up" style={{ '--d': `${(i % 4) * 70}ms` }}>
+                <div className="card group flex h-full items-start gap-4 p-4 hover:-translate-y-1 hover:border-ink/40">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-soft text-sm font-extrabold transition-colors duration-300 group-hover:bg-surface">
+                    {s.imgSrc ? <img src={s.imgSrc} alt="" className="h-6 w-6 object-contain" loading="lazy" /> : s.label.charAt(0)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-bold leading-snug">{s.label}</p>
+                    <p className="mt-1 text-sm leading-snug text-muted">{s.desc}</p>
+                  </div>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
-          <div className="py-12 text-center border border-dashed border-zinc-800 rounded-2xl">
-            <p className="text-sm text-zinc-500">
-              Belum ada keahlian dalam kategori ini.
-            </p>
-          </div>
+          <p className="card p-10 text-center text-muted">{t(c.empty)}</p>
         )}
 
-        {remainingCount > 0 && (
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setIsExpanded((prev) => !prev)}
-              aria-expanded={isExpanded}
-              aria-controls="skill-list"
-              className="btn btn-outline text-xs sm:text-sm flex items-center gap-2 group hover:border-zinc-700 hover:bg-zinc-800 px-6 py-2.5 rounded-2xl transition-all duration-200"
-            >
-              <span>
-                {isExpanded
-                  ? 'Tampilkan Lebih Sedikit'
-                  : `Lihat Selengkapnya (${remainingCount} Keahlian Lainnya)`}
-              </span>
-
-              <span
-                className={`material-symbols-rounded text-sm text-zinc-400 transition-transform duration-200 ${isExpanded
-                  ? 'rotate-180'
-                  : 'group-hover:translate-y-0.5'
-                  }`}
-              >
-                expand_more
-              </span>
+        {remaining > 0 && (
+          <div className="mt-10 flex justify-center">
+            <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} aria-controls="skill-list" className="btn-line">
+              {expanded ? t(c.less) : t(c.more)(remaining)}
+              <Icon name="chevronDown" className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
             </button>
           </div>
         )}

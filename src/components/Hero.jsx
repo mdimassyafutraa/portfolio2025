@@ -1,56 +1,80 @@
-import { ButtonPrimary, ButtonOutLine } from './Button';
+import { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
+import Icon from './Icon';
+import { useLang } from '../lib/i18n';
+import { copy } from '../data/copy';
 
-const Hero = () => {
+/** Types `text` one character at a time; restarts when the text changes (language switch). */
+const useTyping = (text, { speed = 22, delay = 700 } = {}) => {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    setCount(0);
+    let id;
+    const start = setTimeout(() => {
+      id = setInterval(() => setCount((n) => (n >= text.length ? (clearInterval(id), n) : n + 1)), speed);
+    }, delay);
+    return () => {
+      clearTimeout(start);
+      clearInterval(id);
+    };
+  }, [text, speed, delay]);
+  return text.slice(0, count);
+};
+
+const Hero = ({ onNavigate }) => {
+  const { t } = useLang();
+  const c = copy.hero;
+  const lead = t(c.lead);
+  const typed = useTyping(lead);
+
+  const go = (e, id) => {
+    e.preventDefault();
+    onNavigate(id);
+  };
+
   return (
-    <section
-      id="home"
-      className="relative min-h-screen lg:h-screen lg:max-h-screen flex items-center overflow-hidden pt-24 pb-12 lg:pt-20 lg:pb-0"
-    >
-      <div className="container lg:grid lg:grid-cols-12 lg:gap-8 items-center w-full h-full relative">
-        <div className="lg:col-span-7 z-10 py-4 sm:py-6 lg:py-0 flex flex-col justify-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 mb-4 sm:mb-5 shadow-sm max-w-max">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1B4242] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2a6666]"></span>
+    <section id="home" className="flex min-h-[100svh] items-center pb-16 pt-28 lg:pb-10 lg:pt-24">
+      <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7" data-parallax="-0.06">
+          <p className="enter inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold" style={{ '--i': 0 }}>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-60" />
+              <span className="blink relative inline-flex h-2 w-2 rounded-full bg-live" />
             </span>
-            <span>Open to Work</span>
-          </div>
-          <h1 className="headLine-1 mb-4 sm:mb-5 text-white tracking-tight drop-shadow-sm">
-            Technology, Data &amp; Operational Solutions
-          </h1>
-          <p className="text-zinc-300 text-base sm:text-lg mb-6 sm:mb-8 max-w-[58ch] leading-relaxed font-light">
-            Web Developer &amp; Administrative Operations Professional. Berpengalaman dalam pengembangan aplikasi web, pengelolaan data, administrasi perbankan, dan dukungan operasional.
+            {t(c.badge)}
           </p>
-          <div className="flex flex-wrap items-center gap-3.5">
-            <ButtonPrimary
-              label="Hubungi Saya"
-              icon="call"
-              href="#contact"
-            />
-            <ButtonOutLine
-              href="#about"
-              label="Scroll"
-              icon="arrow_downward"
-            />
+
+          <h1 className="enter mt-6 max-w-[14ch] text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[4.5rem]" style={{ '--i': 1 }}>
+            {t(c.title)}
+          </h1>
+
+          {/* The invisible full text holds the height so nothing jumps while typing. */}
+          <p className="relative mt-6 max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg">
+            <span className="sr-only">{lead}</span>
+            <span aria-hidden="true" className="invisible">{lead}</span>
+            <span aria-hidden="true" className="caret absolute inset-0">{typed}</span>
+          </p>
+
+          <div className="enter mt-9 flex flex-col gap-3 sm:flex-row" style={{ '--i': 3 }}>
+            <a href="#contact" onClick={(e) => go(e, 'contact')} className="btn-solid">
+              {t(c.contact)} <Icon name="arrow" />
+            </a>
+            <a href="#about" onClick={(e) => go(e, 'about')} className="btn-line">
+              {t(c.scroll)} <Icon name="arrowDown" />
+            </a>
           </div>
         </div>
 
-        <div className="mt-6 lg:mt-0 lg:col-span-5 relative flex items-end justify-center lg:justify-end select-none pointer-events-none h-full max-h-[60vh] lg:max-h-[calc(100vh-5rem)]">
-          <div className="relative w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[500px] xl:max-w-[540px] h-full flex items-end justify-center lg:justify-end">
-            <img
-              src="/img/hero.png"
-              alt="M. Dimas Syafutra"
-              className="w-full h-auto max-h-[480px] sm:max-h-[560px] lg:max-h-[75vh] xl:max-h-[82vh] object-contain object-bottom filter brightness-[0.52] contrast-[1.15] saturate-[0.75] opacity-85 transition-all duration-700"
-            />
-
-            <div className="hidden lg:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-zinc-950 via-zinc-950/60 to-transparent pointer-events-none" />
-
-            <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36 lg:h-40 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent pointer-events-none" />
-          </div>
+        <div className="enter mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-[440px]" style={{ '--i': 2 }}>
+          <img src="/img/hero.webp" alt="M. Dimas Syafutra" width="880" height="1174" data-parallax="0.12" className="h-auto w-full [mask-image:linear-gradient(to_bottom,black_86%,transparent)]" />
         </div>
       </div>
     </section>
   );
+};
+
+Hero.propTypes = {
+  onNavigate: PropTypes.func.isRequired,
 };
 
 export default Hero;

@@ -1,19 +1,27 @@
 /** @type {import('tailwindcss').Config} */
-import tailwindScrollbar from 'tailwind-scrollbar';
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // Matches PIN_QUERY in Project.jsx: the pinned horizontal projects layout.
+      screens: { pin: { raw: '(min-width: 1024px) and (min-height: 680px)' } },
       fontFamily: {
-        title: ['Caladea', 'serif'],
-        paragraf: ['Source Sans 3', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        dark: '#18181b',
-        light: '#fafafa',
+        bg: v('bg'),
+        surface: v('surface'),
+        soft: v('soft'),
+        ink: v('ink'),
+        muted: v('muted'),
+        line: v('line'),
+        live: v('live'),
       },
+      maxWidth: { wrap: '1200px' },
     },
   },
-  plugins: [tailwindScrollbar],
+  plugins: [],
 };

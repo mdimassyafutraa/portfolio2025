@@ -1,133 +1,60 @@
+import SectionHead from './SectionHead';
+import Icon from './Icon';
+import { useLang } from '../lib/i18n';
+import { copy } from '../data/copy';
 
 const About = () => {
+  const { t } = useLang();
+  const c = copy.about;
+
   return (
-    <section id="about" className="section relative">
-      <div className="container">
-        <div className="flex flex-col items-start mb-10" data-aos="fade-up">
-          <h2 className="headline-2">About Me</h2>
-        </div>
+    <section id="about" className="section">
+      <div className="wrap">
+        <SectionHead index="01" eyebrow="M. Dimas Syafutra" title={t(c.title)} />
 
-        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-          <div
-            className="lg:col-span-5 relative rounded-3xl overflow-hidden border border-zinc-800/80 bg-zinc-900/40 flex flex-col min-h-[420px] sm:min-h-[500px] lg:min-h-full group shadow-xl"
-            data-aos="fade-left"
-          >
-            <div className="relative w-full h-full flex-1 overflow-hidden min-h-[420px] lg:min-h-full">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <figure className="lg:col-span-5" data-reveal="left">
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-soft lg:sticky lg:top-24">
               <img
-                src="/img/about.JPG"
+                src="/img/about.webp"
                 alt="M. Dimas Syafutra - Wisuda Universitas Amikom Yogyakarta"
-                className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                width="1200"
+                height="1800"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-bold text-ink backdrop-blur">
+                <Icon name="grad" className="h-3.5 w-3.5" />
+                {c.campus}
+              </span>
+              <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-surface/90 p-4 backdrop-blur">
+                <p className="font-extrabold tracking-tight">{c.name}</p>
+                <p className="mt-0.5 text-sm text-muted">
+                  {t(c.degree)} · {t(c.honours)}
+                </p>
+              </figcaption>
+            </div>
+          </figure>
 
-              <div className="absolute top-4 left-4 z-10">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-700/60 text-xs font-medium text-zinc-200 shadow-md">
-                  <span className="material-symbols-rounded text-sm text-[#5ca499]">
-                    school
-                  </span>
-                  <span>Universitas Amikom Yogyakarta</span>
+          <div className="flex flex-col lg:col-span-7" data-reveal="right">
+            <p className="eyebrow">{t(c.background)}</p>
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-muted sm:text-[17px]">
+              {t(c.paragraphs).map((p, i) => (
+                <p key={i} className={i === 0 ? 'text-lg font-medium text-ink sm:text-xl' : ''}>
+                  {p}
+                </p>
+              ))}
+              <p className="border-l-2 border-ink pl-5 text-ink">{t(c.closing)}</p>
+            </div>
+
+            <dl className="mt-10 grid grid-cols-3 gap-3">
+              {c.keys.map(({ label, value }) => (
+                <div key={value} className="card flex flex-col-reverse p-4 sm:p-5">
+                  <dt className="mt-1 text-xs font-semibold text-muted">{t(label)}</dt>
+                  <dd className="text-sm font-extrabold tracking-tight sm:text-base">{value}</dd>
                 </div>
-              </div>
-
-              <div className="absolute inset-x-0 bottom-0 pt-28 pb-6 px-6 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent flex flex-col justify-end">
-                <p className="text-white font-semibold text-base sm:text-lg tracking-tight drop-shadow">
-                  M. Dimas Syafutra, A.Md.Kom.
-                </p>
-                <div className="flex flex-wrap items-center gap-2 mt-1">
-                  <span className="text-xs sm:text-sm text-zinc-300 drop-shadow">
-                    D3 Teknik Informatika
-                  </span>
-                  <span className="text-xs drop-shadow font-medium">
-                    &bull; Cum Laude (IPK 3.65)
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="lg:col-span-7 flex flex-col justify-between p-7 sm:p-9 lg:p-10 rounded-3xl bg-zinc-900/40 border border-zinc-800/80 relative overflow-hidden"
-            data-aos="fade-right"
-          >
-            <div>
-              <div className="flex items-center gap-2 mb-6 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                <span className="w-2 h-2 rounded-full bg-[#1B4242]"></span>
-                <span>Professional Background</span>
-              </div>
-
-              <div className="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed">
-                <p>
-                  Saya merupakan lulusan D3 Teknik Informatika dari
-                  Universitas Amikom Yogyakarta. Ketertarikan saya pada
-                  teknologi dimulai sejak masa kuliah, ketika saya mulai
-                  mempelajari pengembangan website dan membangun aplikasi
-                  untuk kebutuhan tertentu.
-                </p>
-
-                <p>
-                  Pengalaman profesional pertama saya dimulai saat menjalani
-                  magang sebagai IT Support di PT KAI UPT Balai Yasa Lahat.
-                  Selain membantu kebutuhan teknis, saya juga terlibat dalam
-                  pembuatan sistem manajemen acara dan administrasi tamu.
-                  Pengalaman ini memberi saya kesempatan untuk menerapkan
-                  kemampuan teknis secara langsung di lingkungan kerja.
-                </p>
-
-                <p>
-                  Setelah itu, saya bergabung dengan Bank Mandiri sebagai
-                  Sales Generalis Konsumtif. Di posisi ini, saya banyak
-                  berinteraksi dengan nasabah, mengenal berbagai produk
-                  perbankan, mengelola data calon nasabah, serta membantu
-                  proses awal pengajuan kredit.
-                </p>
-
-                <p>
-                  Saya kemudian melanjutkan pengalaman di bidang perbankan
-                  sebagai Mortgage &amp; Auto Loan Assistant (MALA). Pekerjaan
-                  saya lebih berfokus pada administrasi pembiayaan KPR dan
-                  kredit kendaraan, mulai dari pemeriksaan dokumen,
-                  pengelolaan data pengajuan, hingga koordinasi dengan tim
-                  terkait.
-                </p>
-
-                <p className="text-zinc-400 text-xs sm:text-sm pt-4 border-t border-zinc-800/70">
-                  Dari pengalaman tersebut, saya terbiasa bekerja dengan
-                  data, dokumen, sistem, dan proses operasional. Saya ingin
-                  terus mengembangkan kemampuan di bidang teknologi maupun
-                  administrasi, serta memanfaatkan keduanya untuk membantu
-                  pekerjaan menjadi lebih terstruktur dan efisien.
-                </p>
-              </div>
-            </div>
-
-            {/* Key Information */}
-            <div className="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-zinc-800/80">
-              <div className="flex flex-col">
-                <span className="text-xs font-medium text-zinc-400">
-                  Pengalaman
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-zinc-100 mt-1">
-                  Banking &amp; IT
-                </span>
-              </div>
-
-              <div className="flex flex-col">
-                <span className="text-xs font-medium text-zinc-400">
-                  Bidang Keahlian
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-zinc-100 mt-1">
-                  Admin &amp; Data
-                </span>
-              </div>
-
-              <div className="flex flex-col">
-                <span className="text-xs font-medium text-zinc-400">
-                  Teknologi
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-zinc-100 mt-1">
-                  Web &amp; Database
-                </span>
-              </div>
-            </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { useEffect, useRef, useState } from 'react';
+import 'lenis/dist/lenis.css';
 
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -11,96 +10,79 @@ import Project from './components/Project';
 import Skill from './components/Skill';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { scrollToId, startSmoothScroll, useParallax, useRevealAll } from './lib/motion';
+import { LangProvider } from './lib/i18n';
 
-const App = () => {
-  const [currentView, setCurrentView] = useState('home');
-  const [selectedWorkId, setSelectedWorkId] = useState(null);
+const workIdFromHash = () => {
+  const h = window.location.hash;
+  return h.startsWith('#/work/') ? h.slice('#/work/'.length) : null;
+};
+
+const Site = () => {
+  const [workId, setWorkId] = useState(workIdFromHash);
+  const root = useRef(null);
+
+  useRevealAll(root, workId);
+  useParallax(root);
+
+  useEffect(() => startSmoothScroll(), []);
 
   useEffect(() => {
-    AOS.init({
-      duration: 500,
-      easing: 'ease-out-cubic',
-      once: true,
-      mirror: false,
-      offset: 50,
-    });
+    const onHash = () => setWorkId(workIdFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  // Pages switch at the top; a #section hash on load lands on that section.
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (hash.startsWith('#/work/')) {
-        const id = hash.replace('#/work/', '');
-        setSelectedWorkId(id);
-        setCurrentView('work-detail');
-      } else {
-        setCurrentView('home');
-      }
-    };
+    if (workId) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const id = window.location.hash.slice(1);
+    if (id) requestAnimationFrame(() => scrollToId(id, { instant: true }));
+  }, [workId]);
 
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  const navigate = (id) => {
+    if (workId) {
+      history.pushState(null, '', `#${id}`);
+      setWorkId(null);
+      return;
+    }
+    history.replaceState(null, '', id === 'home' ? ' ' : `#${id}`);
+    scrollToId(id);
+  };
 
-  useEffect(() => {
-    AOS.refresh();
-  }, [currentView]);
-
-  const handleSelectWork = (work) => {
-    setSelectedWorkId(work.id);
-    setCurrentView('work-detail');
+  const openWork = (work) => {
     window.location.hash = `#/work/${work.id}`;
   };
 
-  const handleBackToHome = () => {
-    setCurrentView('home');
-    window.location.hash = '#work';
-    setTimeout(() => {
-      const el = document.getElementById('work');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
-  };
-
-  const handleNavigate = (sectionId, link) => {
-    if (currentView !== 'home') {
-      setCurrentView('home');
-      window.location.hash = link;
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col relative">
-
-      <div className="bg-mesh" aria-hidden="true" />
-
-      <Header onNavigate={handleNavigate} />
-
-      <main className="flex-1">
-        {currentView === 'home' ? (
+    <div ref={root}>
+      <Header onNavigate={navigate} isHome={!workId} />
+      <main id="main" tabIndex={-1} className="outline-none">
+        {workId ? (
+          <WorkDetail workId={workId} onBack={() => navigate('work')} />
+        ) : (
           <>
-            <Hero />
+            <Hero onNavigate={navigate} />
             <About />
-            <Work onSelectWork={handleSelectWork} />
+            <Work onSelectWork={openWork} />
             <Project />
             <Skill />
             <Contact />
           </>
-        ) : (
-          <WorkDetail
-            workId={selectedWorkId}
-            onBack={handleBackToHome}
-          />
         )}
       </main>
-
-      <Footer />
+      <Footer onNavigate={navigate} />
     </div>
   );
 };
+
+const App = () => (
+  <LangProvider>
+    <Site />
+  </LangProvider>
+);
 
 export default App;

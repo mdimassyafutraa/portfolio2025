@@ -11,7 +11,7 @@ export const workExperiences = [
     location: 'KC Tanjung Enim',
     type: 'Perbankan & Administrasi Pembiayaan',
 
-    cover: '/img/galeri/mandiri/mandiri-cover.jpg',
+    cover: '/img/galeri/mandiri/mandiri-cover.webp',
 
     badgeColor: 'border-blue-500/30 text-blue-400 bg-blue-500/10',
     icon: 'account_balance',
@@ -86,79 +86,79 @@ export const workExperiences = [
 
     gallery: [
       {
-        src: '/img/galeri/mandiri/mandiri-cover.jpg',
+        src: '/img/galeri/mandiri/mandiri-cover.webp',
         title: 'Aktivitas Kerja Bank Mandiri',
         tag: 'Cover',
         span: 'landscape-wide',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-2.jpg',
+        src: '/img/galeri/mandiri/mandiri-2.webp',
         title: 'Dokumentasi Operasional Cabang',
         tag: 'Dokumentasi',
         span: 'portrait',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-1.jpg',
+        src: '/img/galeri/mandiri/mandiri-1.webp',
         title: 'Aktivitas Layanan dan Koordinasi',
         tag: 'Dokumentasi',
         span: 'square',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-3.jpg',
+        src: '/img/galeri/mandiri/mandiri-3.webp',
         title: 'Dokumentasi Kegiatan Profesional',
         tag: 'Dokumentasi',
         span: 'portrait',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-8.jpg',
+        src: '/img/galeri/mandiri/mandiri-8.webp',
         title: 'Pelaksanaan Tugas Administrasi',
         tag: 'Dokumentasi',
         span: 'landscape-wide',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-4.jpg',
+        src: '/img/galeri/mandiri/mandiri-4.webp',
         title: 'Dokumentasi Tim Operasional',
         tag: 'Dokumentasi',
         span: 'square',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-6.jpg',
+        src: '/img/galeri/mandiri/mandiri-6.webp',
         title: 'Kegiatan di Kantor Cabang',
         tag: 'Dokumentasi',
         span: 'square',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-5.jpg',
+        src: '/img/galeri/mandiri/mandiri-5.webp',
         title: 'Aktivitas Pelayanan Nasabah',
         tag: 'Dokumentasi',
         span: 'portrait',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-10.jpg',
+        src: '/img/galeri/mandiri/mandiri-10.webp',
         title: 'Aktivitas Kerja Harian',
         tag: 'Dokumentasi',
         span: 'landscape-wide',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-7.jpg',
+        src: '/img/galeri/mandiri/mandiri-7.webp',
         title: 'Pemeriksaan Dokumen',
         tag: 'Dokumentasi',
         span: 'square',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-9.jpg',
+        src: '/img/galeri/mandiri/mandiri-9.webp',
         title: 'Koordinasi Internal Tim',
         tag: 'Dokumentasi',
         span: 'square',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-11.jpg',
+        src: '/img/galeri/mandiri/mandiri-11.webp',
         title: 'Lingkungan Kerja Operasional',
         tag: 'Dokumentasi',
         span: 'landscape-wide',
       },
       {
-        src: '/img/galeri/mandiri/mandiri-12.jpg',
+        src: '/img/galeri/mandiri/mandiri-12.webp',
         title: 'Dokumentasi Akhir Masa Kerja',
         tag: 'Dokumentasi',
         span: 'square',
@@ -177,7 +177,7 @@ export const workExperiences = [
     location: 'UPT Balai Yasa Lahat, Sumatera Selatan',
     type: 'Teknologi Informasi & Pengembangan Sistem',
 
-    cover: '/img/galeri/kai/kai-cover.jpg',
+    cover: '/img/galeri/kai/kai-cover.webp',
 
     badgeColor: 'border-orange-500/30 text-orange-400 bg-orange-500/10',
     icon: 'train',
@@ -228,43 +228,43 @@ export const workExperiences = [
 
     gallery: [
       {
-        src: '/img/galeri/kai/kai-cover.jpg',
+        src: '/img/galeri/kai/kai-cover.webp',
         title: 'Dokumentasi Balai Yasa Lahat',
         tag: 'Cover',
         span: 'portrait',
       },
       {
-        src: '/img/galeri/kai/kai-2.jpg',
+        src: '/img/galeri/kai/kai-2.webp',
         title: 'Aktivitas Pemeliharaan dan Koordinasi IT',
         tag: 'Dokumentasi',
         span: 'landscape-wide',
       },
       {
-        src: '/img/galeri/kai/kai-1.jpg',
+        src: '/img/galeri/kai/kai-1.webp',
         title: 'Lingkungan Kerja PT KAI',
         tag: 'Dokumentasi',
         span: 'square',
       },
       {
-        src: '/img/galeri/kai/kai-4.jpg',
+        src: '/img/galeri/kai/kai-4.webp',
         title: 'Dukungan Operasional Balai Yasa',
         tag: 'Dokumentasi',
         span: 'portrait',
       },
       {
-        src: '/img/galeri/kai/kai-3.jpg',
+        src: '/img/galeri/kai/kai-3.webp',
         title: 'Implementasi Sistem di Lapangan',
         tag: 'Dokumentasi',
         span: 'landscape-wide',
       },
       {
-        src: '/img/galeri/kai/kai-5.jpg',
+        src: '/img/galeri/kai/kai-5.webp',
         title: 'Pemeriksaan Sistem dan Perangkat',
         tag: 'Dokumentasi',
         span: 'square',
       },
       {
-        src: '/img/galeri/kai/kai-7.jpg',
+        src: '/img/galeri/kai/kai-7.webp',
         title: 'Dokumentasi Penugasan IT Support',
         tag: 'Dokumentasi',
         span: 'square',

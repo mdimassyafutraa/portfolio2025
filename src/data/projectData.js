@@ -1,7 +1,7 @@
 export const projectsData = [
   {
     id: 1,
-    imgSrc: '/img/project/project-5.png',
+    imgSrc: '/img/project/project-5.webp',
     title: 'Sistem Antrean Nasabah',
     category: 'Bank Mandiri',
     tags: ['React', 'Supabase', 'Tailwind CSS', 'Vercel', 'Realtime'],
@@ -21,7 +21,7 @@ export const projectsData = [
 
   {
     id: 2,
-    imgSrc: '/img/project/project-1.png',
+    imgSrc: '/img/project/project-1.webp',
     title: 'Open House Event Management System',
     category: 'PT KAI',
     tags: ['Laravel', 'Bootstrap', 'JavaScript', 'MySQL', 'QR Code'],
@@ -41,7 +41,7 @@ export const projectsData = [
 
   {
     id: 3,
-    imgSrc: '/img/project/project-2.png',
+    imgSrc: '/img/project/project-2.webp',
     title: 'Guestbook App',
     category: 'PT KAI',
     tags: ['Laravel', 'Tailwind CSS', 'JavaScript', 'MySQL', 'Excel Export'],
@@ -61,7 +61,7 @@ export const projectsData = [
 
   {
     id: 4,
-    imgSrc: '/img/project/project-3.png',
+    imgSrc: '/img/project/project-3.webp',
     title: 'LifeSyncer',
     category: 'Freelance',
     tags: ['Laravel', 'Tailwind CSS', 'JavaScript', 'Google OAuth', 'Google Calendar API'],
@@ -81,7 +81,7 @@ export const projectsData = [
 
   {
     id: 5,
-    imgSrc: '/img/project/project-4.png',
+    imgSrc: '/img/project/project-4.webp',
     title: 'Kanagara Travel',
     category: 'Freelance',
     tags: ['WordPress', 'Custom Theme', 'Booking System', 'SEO'],
@@ -101,7 +101,7 @@ export const projectsData = [
 
   {
     id: 6,
-    imgSrc: '/img/project/project-6.png',
+    imgSrc: '/img/project/project-6.webp',
     title: 'Digijockeys',
     category: 'Business Project',
     tags: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'supabase', 'Business Website'],
