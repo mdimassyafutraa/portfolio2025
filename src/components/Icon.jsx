@@ -1,5 +1,3 @@
-import PropTypes from 'prop-types';
-
 const paths = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
   arrowDown: 'M12 5v14M6 13l6 6 6-6',
@@ -21,6 +19,27 @@ const paths = {
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z',
   lock: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
   grad: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+  // Dashboard
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  home: 'M3 11 12 4l9 7M5 10v10h14V10',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0',
+  briefcase: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
+  folder: 'M3 6h6l2 2h10v11H3z',
+  layers: 'm12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  key: 'M14 10a4 4 0 1 0-1.2 2.8L21 21M17 17l2-2M15 15l2-2',
+  logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+  plus: 'M12 5v14M5 12h14',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  up: 'm6 15 6-6 6 6',
+  down: 'm6 9 6 6 6-6',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  eyeOff: 'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.4 3.3M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2',
+  image: 'M3 5h18v14H3zM3 16l5-5 5 5M13 14l3-3 5 5M15 9.5a1 1 0 1 0 0-.01',
+  upload: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',
+  users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',
 };
 
 const Icon = ({ name, className = 'h-4 w-4' }) => (
@@ -29,9 +48,5 @@ const Icon = ({ name, className = 'h-4 w-4' }) => (
   </svg>
 );
 
-Icon.propTypes = {
-  name: PropTypes.oneOf(Object.keys(paths)).isRequired,
-  className: PropTypes.string,
-};
 
 export default Icon;

@@ -1,5 +1,3 @@
-import PropTypes from 'prop-types';
-
 /** Shared section heading: index and optional eyebrow, the title, an optional lead. */
 const SectionHead = ({ index, eyebrow, title, lead, id }) => (
   <div className="mb-14 grid gap-6 lg:mb-20 lg:grid-cols-12 lg:items-end">
@@ -19,12 +17,5 @@ const SectionHead = ({ index, eyebrow, title, lead, id }) => (
   </div>
 );
 
-SectionHead.propTypes = {
-  index: PropTypes.string.isRequired,
-  eyebrow: PropTypes.string,
-  title: PropTypes.string.isRequired,
-  lead: PropTypes.string,
-  id: PropTypes.string,
-};
 
 export default SectionHead;

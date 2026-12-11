@@ -88,6 +88,13 @@ export const copy = {
   skill: {
     title: { id: 'Tools & Skills', en: 'Tools & Skills' },
     filterLabel: { id: 'Filter kategori keahlian', en: 'Filter skills by category' },
+    // Skill categories; the ids match the skills.category column.
+    tabs: [
+      { id: 'all', label: { id: 'Semua', en: 'All' } },
+      { id: 'tech', label: 'Technology' },
+      { id: 'admin', label: 'Administration' },
+      { id: 'business', label: 'Business & Soft Skills' },
+    ],
     empty: { id: 'Belum ada keahlian dalam kategori ini.', en: 'No skills in this category yet.' },
     less: { id: 'Tampilkan Lebih Sedikit', en: 'Show Less' },
     more: {

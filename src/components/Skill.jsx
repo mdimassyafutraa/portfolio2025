@@ -2,18 +2,18 @@ import { useState } from 'react';
 import Icon from './Icon';
 import SectionHead from './SectionHead';
 import { useLang } from '../lib/i18n';
-import { getSkills, getSkillTabs } from '../data/localize';
+import { skillIcon } from '../lib/icons';
 import { copy } from '../data/copy';
 
 const LIMIT = 8;
 
-const Skill = () => {
-  const { t, lang } = useLang();
+const Skill = ({ skills: rows }) => {
+  const { t } = useLang();
   const c = copy.skill;
   const [tab, setTab] = useState('all');
   const [expanded, setExpanded] = useState(false);
 
-  const skills = getSkills(lang);
+  const skills = rows.map((s) => ({ ...s, label: t(s.label), desc: t(s.description) }));
   const filtered = tab === 'all' ? skills : skills.filter((s) => s.category === tab);
   const shown = expanded ? filtered : filtered.slice(0, LIMIT);
   const remaining = Math.max(filtered.length - LIMIT, 0);
@@ -29,7 +29,7 @@ const Skill = () => {
         <SectionHead index="04" eyebrow="Skills" title={t(c.title)} />
 
         <div role="group" aria-label={t(c.filterLabel)} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" data-reveal="up">
-          {getSkillTabs(lang).map(({ id, label }) => (
+          {c.tabs.map(({ id, label }) => (
             <button
               key={id}
               type="button"
@@ -39,7 +39,7 @@ const Skill = () => {
                 tab === id ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-muted hover:border-ink hover:text-ink'
               }`}
             >
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
@@ -47,10 +47,10 @@ const Skill = () => {
         {shown.length ? (
           <ul id="skill-list" key={tab} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {shown.map((s, i) => (
-              <li key={s.label} data-reveal="up" style={{ '--d': `${(i % 4) * 70}ms` }}>
+              <li key={s.id} data-reveal="up" style={{ '--d': `${(i % 4) * 70}ms` }}>
                 <div className="card group flex h-full items-start gap-4 p-4 hover:-translate-y-1 hover:border-ink/40">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-soft text-sm font-extrabold transition-colors duration-300 group-hover:bg-surface">
-                    {s.imgSrc ? <img src={s.imgSrc} alt="" className="h-6 w-6 object-contain" loading="lazy" /> : s.label.charAt(0)}
+                    <img src={skillIcon(s, s.label)} alt="" className="h-6 w-6 object-contain" loading="lazy" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-bold leading-snug">{s.label}</p>

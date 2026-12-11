@@ -3,7 +3,7 @@ const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
   darkMode: 'class',
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./src/**/*.{js,jsx}'],
   theme: {
     extend: {
       // Matches PIN_QUERY in Project.jsx: the pinned horizontal projects layout.

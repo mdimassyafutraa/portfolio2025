@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import PropTypes from 'prop-types';
 import Icon from './Icon';
 import SectionHead from './SectionHead';
 import { useLang } from '../lib/i18n';
 import { lockScroll, useScrollFrame } from '../lib/motion';
-import { getProjects } from '../data/localize';
-import { projectCategories } from '../data/projectData';
 import { copy } from '../data/copy';
 
 // Pinned horizontal scroll on wide, tall-enough screens; a plain grid elsewhere.
 const PIN_QUERY = '(min-width: 1024px) and (min-height: 680px)';
 
-const isLive = (p) => p.projectLink && p.projectLink !== '#';
+const isLive = (p) => Boolean(p.link);
 
 const ProjectCard = ({ project, index, onOpen }) => {
   const { t } = useLang();
@@ -20,9 +17,9 @@ const ProjectCard = ({ project, index, onOpen }) => {
 
   return (
     <li data-reveal="up" className="pin:w-[380px] pin:shrink-0" style={{ '--d': `${(index % 3) * 100}ms` }}>
-      <button type="button" onClick={() => onOpen(project)} aria-label={`${t(c.view)}: ${project.title}`} className="card-link group flex h-full w-full flex-col overflow-hidden text-left">
+      <button type="button" onClick={() => onOpen(project)} aria-label={`${t(c.view)}: ${t(project.title)}`} className="card-link group flex h-full w-full flex-col overflow-hidden text-left">
         <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-soft">
-          <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+          <img src={project.image_url} alt="" loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
           <span className="absolute inset-0 grid place-items-center bg-ink/0 opacity-0 transition duration-300 group-hover:bg-ink/40 group-hover:opacity-100">
             <span className="rounded-full bg-surface px-4 py-2 text-xs font-bold text-ink">{t(c.view)}</span>
           </span>
@@ -35,7 +32,7 @@ const ProjectCard = ({ project, index, onOpen }) => {
               {t(isLive(project) ? c.live : c.private)}
             </span>
           </div>
-          <h3 className="mt-3 text-xl font-extrabold tracking-tight">{project.title}</h3>
+          <h3 className="mt-3 text-xl font-extrabold tracking-tight">{t(project.title)}</h3>
           <ul className="mt-4 flex flex-wrap gap-1.5">
             {project.tags.slice(0, 3).map((tag) => (
               <li key={tag} className="chip">{tag}</li>
@@ -52,11 +49,6 @@ const ProjectCard = ({ project, index, onOpen }) => {
   );
 };
 
-ProjectCard.propTypes = {
-  project: PropTypes.object.isRequired,
-  index: PropTypes.number.isRequired,
-  onOpen: PropTypes.func.isRequired,
-};
 
 const ProjectDialog = ({ project, onClose }) => {
   const { t } = useLang();
@@ -95,18 +87,18 @@ const ProjectDialog = ({ project, onClose }) => {
           </div>
 
           <div data-lenis-prevent className="overflow-y-auto overscroll-contain">
-            <img src={project.imgSrc} alt={project.title} className="aspect-[16/9] w-full border-b border-line object-cover object-top" />
+            <img src={project.image_url} alt={t(project.title)} className="aspect-[16/9] w-full border-b border-line object-cover object-top" />
             <div className="space-y-8 p-5 sm:p-7">
               <div>
-                <h3 id="project-modal-title" className="text-3xl font-extrabold tracking-tight">{project.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{project.fullDesc || t(c.noDesc)}</p>
+                <h3 id="project-modal-title" className="text-3xl font-extrabold tracking-tight">{t(project.title)}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{t(project.description) || t(c.noDesc)}</p>
               </div>
 
-              {project.highlights?.length > 0 && (
+              {t(project.highlights)?.length > 0 && (
                 <div className="rounded-2xl border border-line bg-soft p-5">
                   <h4 className="text-xs font-bold uppercase tracking-wider">{t(c.features)}</h4>
                   <ul className="mt-4 space-y-2.5">
-                    {project.highlights.map((h) => (
+                    {t(project.highlights).map((h) => (
                       <li key={h} className="flex gap-3 leading-relaxed text-muted">
                         <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-ink" />
                         {h}
@@ -130,7 +122,7 @@ const ProjectDialog = ({ project, onClose }) => {
           <div className="flex flex-col-reverse gap-3 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
             <button type="button" onClick={onClose} className="btn-line">{t(c.close)}</button>
             {isLive(project) ? (
-              <a href={project.projectLink} target="_blank" rel="noopener noreferrer" className="btn-solid">
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-solid">
                 {t(c.live)} <Icon name="arrowUpRight" />
               </a>
             ) : (
@@ -145,17 +137,13 @@ const ProjectDialog = ({ project, onClose }) => {
   );
 };
 
-ProjectDialog.propTypes = {
-  project: PropTypes.object,
-  onClose: PropTypes.func.isRequired,
-};
 
-const Project = () => {
-  const { t, lang } = useLang();
+const Project = ({ projects }) => {
+  const { t } = useLang();
   const c = copy.project;
   const [filter, setFilter] = useState('All');
   const [activeId, setActiveId] = useState(null);
-  const projects = getProjects(lang);
+  const projectCategories = ['All', ...new Set(projects.map((p) => p.category).filter(Boolean))];
   const active = projects.find((p) => p.id === activeId) || null;
   const shown = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 

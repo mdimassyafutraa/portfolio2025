@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import PropTypes from 'prop-types';
 import Icon from './Icon';
 import { useScrollFrame } from '../lib/motion';
 import { useLang } from '../lib/i18n';
@@ -8,7 +7,8 @@ import { copy } from '../data/copy';
 
 const ThemeToggle = () => {
   const { t } = useLang();
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [dark, setDark] = useState(false);
+  useEffect(() => setDark(document.documentElement.classList.contains('dark')), []);
 
   const toggle = () => {
     const next = !dark;
@@ -162,7 +162,7 @@ const Header = ({ onNavigate, isHome }) => {
       >
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <a href="#home" onClick={(e) => go(e, 'home')} className="flex min-h-[44px] items-center gap-2.5 text-[15px] font-extrabold tracking-tight">
-            <img src="/img/logo.webp" alt="" className="h-7 w-7 rounded-lg object-contain" />
+            <img src="/icons/logo-96.png" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
             M. Dimas Syafutra
           </a>
 
@@ -234,9 +234,5 @@ const Header = ({ onNavigate, isHome }) => {
   );
 };
 
-Header.propTypes = {
-  onNavigate: PropTypes.func.isRequired,
-  isHome: PropTypes.bool,
-};
 
 export default Header;

@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import PropTypes from 'prop-types';
 import Icon from './Icon';
 import { lockScroll, useScrollFrame } from '../lib/motion';
 import { useLang } from '../lib/i18n';
-import { getWorks } from '../data/localize';
 import { copy } from '../data/copy';
 
 const Lightbox = ({ photos, index, onChange, onClose }) => {
@@ -67,15 +65,9 @@ const Lightbox = ({ photos, index, onChange, onClose }) => {
   );
 };
 
-Lightbox.propTypes = {
-  photos: PropTypes.array.isRequired,
-  index: PropTypes.number,
-  onChange: PropTypes.func.isRequired,
-  onClose: PropTypes.func.isRequired,
-};
 
-const WorkDetail = ({ workId, onBack }) => {
-  const { t, lang } = useLang();
+const WorkDetail = ({ works, workId, onBack }) => {
+  const { t } = useLang();
   const c = copy.detail;
   const [photo, setPhoto] = useState(null);
   const [stageIndex, setStageIndex] = useState(-1);
@@ -84,7 +76,7 @@ const WorkDetail = ({ workId, onBack }) => {
   const fill = useRef(null);
   const bar = useRef(null);
   const pct = useRef(null);
-  const work = getWorks(lang).find((w) => w.id === workId);
+  const work = works.find((w) => w.slug === workId);
 
   // Page progress bar, plus the timeline fill and active stage (measured at the screen centre).
   useScrollFrame(() => {
@@ -119,12 +111,21 @@ const WorkDetail = ({ workId, onBack }) => {
     );
   }
 
-  const stages = [...work.careerStages].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const stages = work.stages.map((s, i) => ({
+    key: s.id,
+    stepNumber: String(i + 1).padStart(2, '0'),
+    stageTitle: t(s.title),
+    period: t(s.period),
+    badge: t(s.badge),
+    desc: t(s.description),
+    responsibilities: t(s.responsibilities) || [],
+  }));
+  const gallery = work.photos.map((p) => ({ key: p.id, src: p.image_url, title: t(p.title) }));
   const facts = [
     { icon: 'building', text: work.company },
-    { icon: 'calendar', text: work.period },
-    { icon: 'pin', text: work.location },
-  ];
+    { icon: 'calendar', text: t(work.period) },
+    { icon: 'pin', text: t(work.location) },
+  ].filter((f) => f.text);
 
   return (
     <article className="pt-24 lg:pt-28">
@@ -139,7 +140,7 @@ const WorkDetail = ({ workId, onBack }) => {
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="enter eyebrow" style={{ '--i': 0 }}>{t(c.eyebrow)}</p>
-            <h1 className="enter h-section mt-4" style={{ '--i': 1 }}>{work.role}</h1>
+            <h1 className="enter h-section mt-4" style={{ '--i': 1 }}>{t(work.role)}</h1>
             <ul className="enter mt-6 flex flex-wrap gap-2" style={{ '--i': 2 }}>
               {facts.map(({ icon, text }) => (
                 <li key={icon} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold">
@@ -147,11 +148,11 @@ const WorkDetail = ({ workId, onBack }) => {
                 </li>
               ))}
             </ul>
-            <p className="enter mt-6 max-w-[60ch] text-lg leading-relaxed text-muted" style={{ '--i': 3 }}>{work.summary}</p>
+            <p className="enter mt-6 max-w-[60ch] text-lg leading-relaxed text-muted" style={{ '--i': 3 }}>{t(work.summary)}</p>
           </div>
           <div className="enter lg:col-span-5" style={{ '--i': 2 }}>
             <div className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-line bg-soft">
-              <img src={work.cover} alt={work.company} className="h-full w-full object-cover" />
+              <img src={work.cover_url} alt={work.company} className="h-full w-full object-cover" />
             </div>
           </div>
         </div>
@@ -169,7 +170,7 @@ const WorkDetail = ({ workId, onBack }) => {
               <ol className="mt-8 hidden space-y-1 lg:block" aria-hidden="true">
                 {stages.map((s, i) => (
                   <li
-                    key={s.order}
+                    key={s.key}
                     className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors duration-500 ${
                       i === stageIndex ? 'bg-ink text-bg' : i < stageIndex ? 'text-ink' : 'text-muted'
                     }`}
@@ -193,7 +194,7 @@ const WorkDetail = ({ workId, onBack }) => {
                 <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-line" />
                 <span ref={fill} aria-hidden="true" className="absolute left-[7px] top-0 h-full w-px origin-top scale-y-0 bg-ink" />
                 {stages.map((s, i) => (
-                  <li key={s.order} className="relative" data-reveal="up">
+                  <li key={s.key} className="relative" data-reveal="up">
                     <span
                       aria-hidden="true"
                       className={`absolute -left-8 top-7 h-[15px] w-[15px] rounded-full border-2 border-ink transition-colors duration-500 sm:-left-12 ${
@@ -224,7 +225,7 @@ const WorkDetail = ({ workId, onBack }) => {
               <div className="mt-14" data-reveal="up">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-muted">{t(c.skills)}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {work.skills.map((s) => (
+                  {(t(work.skills) || []).map((s) => (
                     <li key={s} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold">{s}</li>
                   ))}
                 </ul>
@@ -237,10 +238,10 @@ const WorkDetail = ({ workId, onBack }) => {
       <section className="section" aria-labelledby="gallery-title">
         <div className="wrap">
           <h2 id="gallery-title" className="h-section mb-12" data-reveal="up">{t(c.gallery)}</h2>
-          {work.gallery.length ? (
+          {gallery.length ? (
             <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
-              {work.gallery.map((g, i) => (
-                <li key={g.src} className="break-inside-avoid" data-reveal="up" style={{ '--d': `${(i % 3) * 90}ms` }}>
+              {gallery.map((g, i) => (
+                <li key={g.key} className="break-inside-avoid" data-reveal="up" style={{ '--d': `${(i % 3) * 90}ms` }}>
                   <button
                     type="button"
                     onClick={() => setPhoto(i)}
@@ -261,14 +262,10 @@ const WorkDetail = ({ workId, onBack }) => {
         </div>
       </section>
 
-      <Lightbox photos={work.gallery} index={photo} onChange={setPhoto} onClose={() => setPhoto(null)} />
+      <Lightbox photos={gallery} index={photo} onChange={setPhoto} onClose={() => setPhoto(null)} />
     </article>
   );
 };
 
-WorkDetail.propTypes = {
-  workId: PropTypes.string,
-  onBack: PropTypes.func.isRequired,
-};
 
 export default WorkDetail;

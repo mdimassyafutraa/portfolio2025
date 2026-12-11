@@ -1,19 +1,16 @@
-import PropTypes from 'prop-types';
 import Icon from './Icon';
 import { navLinks } from '../data/navLinks';
 import { useLang } from '../lib/i18n';
 import { copy } from '../data/copy';
 
-const socials = [
-  { label: 'WhatsApp', href: 'https://wa.me/628137995558' },
-  { label: 'Email', href: 'mailto:mdimassyafutra10@gmail.com' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/m-dimas-syafutra' },
-  { label: 'GitHub', href: 'https://github.com/mdimassyafutraa' },
-];
-
-const Footer = ({ onNavigate }) => {
+const Footer = ({ onNavigate, contact = {}, socials: links = [] }) => {
   const { t } = useLang();
   const c = copy.footer;
+  const socials = [
+    contact.whatsapp && { label: 'WhatsApp', href: `https://wa.me/${contact.whatsapp}` },
+    contact.email && { label: 'Email', href: `mailto:${contact.email}` },
+    ...links.map((s) => ({ label: s.label, href: s.url })),
+  ].filter(Boolean);
   const go = (e, id) => {
     e.preventDefault();
     onNavigate(id);
@@ -67,7 +64,7 @@ const Footer = ({ onNavigate }) => {
 
         <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
           <a href="#home" onClick={(e) => go(e, 'home')} aria-label={t(c.home)} className="flex items-center gap-3">
-            <img src="/img/icon/logo.svg" alt="" width={28} height={28} loading="lazy" className="dark:invert" />
+            <img src="/icons/logo-96.png" alt="" width={28} height={28} loading="lazy" className="h-7 w-7 rounded-full" />
             <span>
               <span className="block font-extrabold">M. Dimas Syafutra</span>
               <span className="block text-xs text-muted">{c.role}</span>
@@ -80,8 +77,5 @@ const Footer = ({ onNavigate }) => {
   );
 };
 
-Footer.propTypes = {
-  onNavigate: PropTypes.func.isRequired,
-};
 
 export default Footer;

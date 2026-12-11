@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
 import Icon from './Icon';
 import { useLang } from '../lib/i18n';
 import { copy } from '../data/copy';
@@ -21,10 +20,10 @@ const useTyping = (text, { speed = 22, delay = 700 } = {}) => {
   return text.slice(0, count);
 };
 
-const Hero = ({ onNavigate }) => {
+const Hero = ({ hero, onNavigate }) => {
   const { t } = useLang();
   const c = copy.hero;
-  const lead = t(c.lead);
+  const lead = t(hero.lead);
   const typed = useTyping(lead);
 
   const go = (e, id) => {
@@ -41,11 +40,11 @@ const Hero = ({ onNavigate }) => {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-60" />
               <span className="blink relative inline-flex h-2 w-2 rounded-full bg-live" />
             </span>
-            {t(c.badge)}
+            {t(hero.badge)}
           </p>
 
           <h1 className="enter mt-6 max-w-[14ch] text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[4.5rem]" style={{ '--i': 1 }}>
-            {t(c.title)}
+            {t(hero.title)}
           </h1>
 
           {/* The invisible full text holds the height so nothing jumps while typing. */}
@@ -66,15 +65,12 @@ const Hero = ({ onNavigate }) => {
         </div>
 
         <div className="enter mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-[440px]" style={{ '--i': 2 }}>
-          <img src="/img/hero.webp" alt="M. Dimas Syafutra" width="880" height="1174" data-parallax="0.12" className="h-auto w-full [mask-image:linear-gradient(to_bottom,black_86%,transparent)]" />
+          <img src={hero.image_url || '/img/hero.webp'} alt="M. Dimas Syafutra" width="880" height="1174" data-parallax="0.12" className="h-auto w-full [mask-image:linear-gradient(to_bottom,black_86%,transparent)]" />
         </div>
       </div>
     </section>
   );
 };
 
-Hero.propTypes = {
-  onNavigate: PropTypes.func.isRequired,
-};
 
 export default Hero;
