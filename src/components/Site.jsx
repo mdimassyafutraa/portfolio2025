@@ -88,7 +88,8 @@ const Site = ({ content }) => {
   return (
     <div ref={root}>
       <Header onNavigate={navigate} isHome={!workId} />
-      <main id="main" tabIndex={-1} className="outline-none">
+      {/* overflow-x-clip: slide-in reveals start off-screen and must not add a sideways scroll. */}
+      <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
         {workId ? (
           <WorkDetail works={content.experiences} workId={workId} onBack={() => navigate('work')} />
         ) : (

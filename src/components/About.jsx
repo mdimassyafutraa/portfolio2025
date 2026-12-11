@@ -1,11 +1,50 @@
+import { useEffect, useRef } from 'react';
 import SectionHead from './SectionHead';
 import Icon from './Icon';
 import { useLang } from '../lib/i18n';
+import { useScrollFrame } from '../lib/motion';
 import { copy } from '../data/copy';
 
+const DIM = 0.2;
+
+// One span per word, so the scroll handler can light them up in reading order.
+const Words = ({ text }) =>
+  (text || '').split(/\s+/).filter(Boolean).map((w, i) => (
+    <span key={i} data-w className="transition-opacity duration-150" style={{ opacity: DIM }}>
+      {w}{' '}
+    </span>
+  ));
+
+/**
+ * Words start dim and light up one after another as the text scrolls up:
+ * all dim when the block's top reaches 85% of the screen, all lit when its bottom reaches 60%.
+ * Kept under reduced motion on purpose: it only changes brightness, nothing moves.
+ */
+function useScrollHighlight(ref) {
+  useScrollFrame(() => {
+    const box = ref.current;
+    if (!box) return;
+    const words = box.querySelectorAll('[data-w]');
+    const vh = window.innerHeight;
+    const r = box.getBoundingClientRect();
+    const p = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.25), 0), 1);
+    const lit = p * words.length;
+    words.forEach((w, k) => {
+      const o = (DIM + (1 - DIM) * Math.min(Math.max(lit - k, 0), 1)).toFixed(2);
+      if (w.style.opacity !== o) w.style.opacity = o;
+    });
+  });
+}
+
 const About = ({ about: a }) => {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const c = copy.about;
+  const text = useRef(null);
+  useScrollHighlight(text);
+  // New words after a language switch: light them before the next scroll.
+  useEffect(() => {
+    window.dispatchEvent(new Event('scroll'));
+  }, [lang]);
 
   return (
     <section id="about" className="section">
@@ -38,13 +77,15 @@ const About = ({ about: a }) => {
 
           <div className="flex flex-col lg:col-span-7" data-reveal="right">
             <p className="eyebrow">{t(c.background)}</p>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-muted sm:text-[17px]">
+            <div ref={text} className="mt-6 space-y-5 text-base leading-relaxed text-muted sm:text-[17px]">
               {(t(a.paragraphs) || []).map((p, i) => (
                 <p key={i} className={i === 0 ? 'text-lg font-medium text-ink sm:text-xl' : ''}>
-                  {p}
+                  <Words text={p} />
                 </p>
               ))}
-              <p className="border-l-2 border-ink pl-5 text-ink">{t(a.closing)}</p>
+              <p className="border-l-2 border-ink pl-5 text-ink">
+                <Words text={t(a.closing)} />
+              </p>
             </div>
 
             <dl className="mt-10 grid grid-cols-3 gap-3">

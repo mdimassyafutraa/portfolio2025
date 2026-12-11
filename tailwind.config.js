@@ -6,8 +6,6 @@ export default {
   content: ['./src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      // Matches PIN_QUERY in Project.jsx: the pinned horizontal projects layout.
-      screens: { pin: { raw: '(min-width: 1024px) and (min-height: 680px)' } },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },

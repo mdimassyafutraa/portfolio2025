@@ -5,8 +5,11 @@ import { useLang } from '../lib/i18n';
 import { lockScroll, useScrollFrame } from '../lib/motion';
 import { copy } from '../data/copy';
 
-// Pinned horizontal scroll on wide, tall-enough screens; a plain grid elsewhere.
-const PIN_QUERY = '(min-width: 1024px) and (min-height: 680px)';
+// Rows of 3 on wide screens. While a row scrolls into view it slides into place:
+// row 1 from the left, row 2 from the right, row 3 from the left again, and so on.
+// Runs even under prefers-reduced-motion: the owner chose to always show it.
+const ROW_QUERY = '(min-width: 1024px)';
+const PER_ROW = 3;
 
 const isLive = (p) => Boolean(p.link);
 
@@ -16,7 +19,7 @@ const ProjectCard = ({ project, index, onOpen }) => {
   const extra = project.tags.length - 3;
 
   return (
-    <li data-reveal="up" className="pin:w-[380px] pin:shrink-0" style={{ '--d': `${(index % 3) * 100}ms` }}>
+    <li data-reveal="fade" style={{ '--d': `${(index % PER_ROW) * 100}ms` }}>
       <button type="button" onClick={() => onOpen(project)} aria-label={`${t(c.view)}: ${t(project.title)}`} className="card-link group flex h-full w-full flex-col overflow-hidden text-left">
         <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-soft">
           <img src={project.image_url} alt="" loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
@@ -147,34 +150,40 @@ const Project = ({ projects }) => {
   const active = projects.find((p) => p.id === activeId) || null;
   const shown = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 
-  const section = useRef(null);
   const track = useRef(null);
 
-  // Section height = one screen + the track's overflow; scroll progress through it slides the track left.
+  // Offset shrinks to 0 as the row's top goes from the bottom of the screen to 35% from the top.
+  // Uses the CSS `translate` property so the fade-in and hover transforms keep working.
   useScrollFrame(() => {
-    const sec = section.current;
-    const ul = track.current;
-    if (!sec) return;
-    if (!ul || !window.matchMedia(PIN_QUERY).matches) {
-      sec.style.height = '';
-      if (ul) ul.style.transform = '';
+    const cards = track.current ? [...track.current.children] : [];
+    if (!window.matchMedia(ROW_QUERY).matches) {
+      cards.forEach((el) => (el.style.translate = ''));
       return;
     }
-    const dist = Math.max(ul.scrollWidth - ul.parentElement.clientWidth, 0);
-    sec.style.height = `${window.innerHeight + dist}px`;
-    const p = Math.min(Math.max(-sec.getBoundingClientRect().top / (dist || 1), 0), 1);
-    ul.style.transform = `translate3d(${(-p * dist).toFixed(1)}px, 0, 0)`;
+    const vh = window.innerHeight;
+    const dist = Math.min(window.innerWidth * 0.3, 420);
+    for (let start = 0; start < cards.length; start += PER_ROW) {
+      const row = cards.slice(start, start + PER_ROW);
+      const top = row[0].getBoundingClientRect().top;
+      const p = Math.min(Math.max((vh - top) / (vh * 0.65), 0), 1);
+      const dir = (start / PER_ROW) % 2 === 0 ? -1 : 1;
+      const x = (1 - p) ** 2 * dist * dir;
+      row.forEach((el) => (el.style.translate = `${x.toFixed(1)}px 0`));
+    }
   });
 
-  return (
-    <section id="project" ref={section} className="border-t border-line">
-      <div className="py-24 pin:sticky pin:top-0 pin:flex pin:h-[100svh] pin:flex-col pin:justify-center pin:overflow-hidden pin:py-0 pin:pt-16">
-        <div className="wrap w-full">
-          <div className="pin:[&>div]:mb-8">
-            <SectionHead index="03" eyebrow={t(c.eyebrow)} title={t(c.title)} lead={t(c.lead)} />
-          </div>
+  // New cards after a filter change: place them before the next scroll.
+  useEffect(() => {
+    window.dispatchEvent(new Event('scroll'));
+  }, [filter]);
 
-          <div role="group" aria-label={t(c.filterLabel)} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 pin:mb-8" data-reveal="up">
+  return (
+    <section id="project" className="overflow-x-clip border-t border-line">
+      <div className="py-24">
+        <div className="wrap w-full">
+          <SectionHead index="03" eyebrow={t(c.eyebrow)} title={t(c.title)} lead={t(c.lead)} />
+
+          <div role="group" aria-label={t(c.filterLabel)} className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" data-reveal="up">
             {projectCategories.map((cat) => (
               <button
                 key={cat}
@@ -192,7 +201,7 @@ const Project = ({ projects }) => {
 
           {shown.length ? (
             <div>
-              <ul ref={track} key={filter} className="grid gap-6 will-change-transform sm:grid-cols-2 lg:grid-cols-3 pin:flex pin:w-max">
+              <ul ref={track} key={filter} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {shown.map((p, i) => (
                   <ProjectCard key={p.id} project={p} index={i} onOpen={(p) => setActiveId(p.id)} />
                 ))}
